@@ -27,6 +27,12 @@ public class Libro implements Serializable{
         return disponible;
     }
 
+    public String getTitulo() {
+        return titulo;
+    }
+    
+    
+
     public void setDisponible(boolean disponible) {
         this.disponible = disponible;
     }

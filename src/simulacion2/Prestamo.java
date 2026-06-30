@@ -35,11 +35,38 @@ public class Prestamo implements Serializable{
         return activo;
     }
 
+    public String getIdPrestamo() {
+        return idPrestamo;
+    }
+    
+    public String estadoString() {
+        if(isActivo()){
+            return "ACTIVO";
+        }
+        return "DEVUELTO";
+    }
+    
+    
+
+    @Override
+    public boolean equals(Object o){
+        if(this == o){
+            return true;
+        }
+        if(o == null || getClass() != o.getClass()){
+            return false;
+        }
+        Prestamo prestamo = (Prestamo) o;
+        
+        return this.getIdPrestamo().equals(prestamo.getIdPrestamo());
+    }
+    
     
     
     @Override
     public String toString() {
-        return "idPrestamo: " + idPrestamo + ", Libro: " + libro + ", Socio: " + socio + ", fechaPrestamo: " + fechaPrestamo + ", fechaDevolucion " + fechaDevolucion + ", activo=" + activo;
+        String separador = "********************************";
+        return separador + "\n" + "ID: " + idPrestamo + "\nSOCIO: " + socio.toString() + "\nLIBRO: " + libro.getTitulo() + "\nFECHA PRESTAMO: " + fechaPrestamo + "\nESTADO: " + estadoString() + "\n" +separador;
     }
     
     

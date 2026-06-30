@@ -3,6 +3,7 @@ package simulacion2;
 
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -12,8 +13,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-public class Biblioteca {
+public class Biblioteca implements Exportable{
     Scanner entrada = new Scanner(System.in);
+    private String nombreArchivo = "reporte_prestamos.txt";
     
     private Repositorio<Libro> libros;
     private Repositorio<Socio> socios;
@@ -254,7 +256,7 @@ public class Biblioteca {
                 System.out.println(p);
             }
         }
-        System.out.println("======================\n");
+        System.out.println("\n");
     }
     
     private Socio buscarPorDNI(String dni){
@@ -263,5 +265,57 @@ public class Biblioteca {
         return socioEncontrado;
     }
     
+    public boolean registrarDevolucion(){
+        String dni;
+        String isbn;
+        
+        do{
+            System.out.println("Ingrese el DNI del socio: ");
+            dni = entrada.nextLine().trim();
+        }while(dni.isBlank());
+        
+        Socio socio = buscarPorDNI(dni);
+                
+        do{
+            System.out.println("Ingrese el codigo del libro: ");
+            isbn = entrada.nextLine().trim();
+        }while(isbn.isBlank());
+        
+        Libro libro = buscarPorCodigo(isbn);
+        
+        if(socio != null){
+            if(libro != null){
+                
+                Prestamo prestamo = mapaPrestamos.remove(libro);
+                
+                if(prestamo != null){
+                    prestamos.eliminar(prestamo);
+                    libro.setDisponible(true);
+                    mapaPrestamos.remove(libro);
+                    System.out.println("Se elimino el Prestamo");
+                    return true;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean exportar() {
+        try(FileWriter escritor = new FileWriter(nombreArchivo)){
+            escritor.write("=== REPORTE DE PRESTAMOS ACTIVOS ===\n");
+            
+            for(Prestamo p : prestamos.getLista()){
+                escritor.write(p.toString());
+                escritor.write("\n");
+            }
+            return true;
+        }
+        catch(IOException e){
+            System.out.println("ERROR AL EXPORTAR: " + e.getMessage());
+            return false;
+        }
+    }
+    
 }
-//org.eclipse.jgit.api.errors.JGitInternalException: Exception caught during execution of commit command

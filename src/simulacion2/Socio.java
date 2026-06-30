@@ -14,6 +14,11 @@ public class Socio extends Persona implements Serializable{
     public String getDni() {
         return dni;
     }
+
+    @Override
+    public String toString() {
+        return super.toString();
+    }
     
     
 }

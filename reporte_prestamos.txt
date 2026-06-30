@@ -1,0 +1,15 @@
+=== REPORTE DE PRESTAMOS ACTIVOS ===
+********************************
+ID: 1
+SOCIO: Lucas Deniz - 37861977
+LIBRO: Tacticas
+FECHA PRESTAMO: 2026-06-29T23:49:44.383641500
+ESTADO: ACTIVO
+********************************
+********************************
+ID: 3
+SOCIO: Carlos Alvarez - 123456
+LIBRO: Mecanica Basica
+FECHA PRESTAMO: 2026-06-29T23:51:38.070682200
+ESTADO: ACTIVO
+********************************

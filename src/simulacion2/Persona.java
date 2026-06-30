@@ -21,7 +21,7 @@ public abstract class Persona implements Serializable{
 
     @Override
     public String toString() {
-        return "NOMBRE: " + nombre + ", APELLIDO: " + apellido + ", DNI: " + dni;
+        return nombre + " " + apellido + " - " + dni;
     }
     
     @Override

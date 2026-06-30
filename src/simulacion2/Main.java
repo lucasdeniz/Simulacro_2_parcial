@@ -35,7 +35,21 @@ public class Main {
                             System.out.println("NO SE REGISTRO EL PRESTAMO");
                         }
                         break;
+                case 7 : if(biblioteca.registrarDevolucion()){
+                            System.out.println("Se elimino el prestamo.");
+                        }
+                        else{
+                            System.out.println("No se pudo eliminar el prestamo");
+                        }
+                        break;
                 case 8 : biblioteca.listarPrestamos();break;
+                case 9 : if(biblioteca.exportar()){
+                            System.out.println("Reporte de prestamos generado.");
+                         }
+                         else{
+                            System.out.println("No se pudo exportar el archivo de prestamos.");
+                         }
+                         break;
                 case 10 : biblioteca.guardarDatos(); break;
                 case 11 : biblioteca.cargarDatos(); break;
                 default : break;
