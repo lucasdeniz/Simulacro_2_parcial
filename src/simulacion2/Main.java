@@ -28,6 +28,14 @@ public class Main {
                     break;
                 case 4 : biblioteca.registrarSocio();break;
                 case 5 : biblioteca.listarSocios();break;
+                case 6 : if(biblioteca.registrarPrestamo()){
+                            System.out.println("Prestamo Registrado.");
+                        }
+                        else{
+                            System.out.println("NO SE REGISTRO EL PRESTAMO");
+                        }
+                        break;
+                case 8 : biblioteca.listarPrestamos();break;
                 case 10 : biblioteca.guardarDatos(); break;
                 case 11 : biblioteca.cargarDatos(); break;
                 default : break;

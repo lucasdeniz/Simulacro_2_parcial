@@ -16,6 +16,10 @@ public class Repositorio<T> implements Serializable{
     public Repositorio(){
         lista = new ArrayList<>();
     }
+
+    public ArrayList<T> getLista() {
+        return lista;
+    }
     
     public boolean agregar(T objeto){
         if(lista.contains(objeto)){
@@ -61,7 +65,7 @@ public class Repositorio<T> implements Serializable{
         }
     }
     
-    public void cargarDatos(String nombreArchivo){
+    public boolean cargarDatos(String nombreArchivo){
         try{
             FileInputStream archivoEntrada = new FileInputStream(nombreArchivo);
             ObjectInputStream entrada = new ObjectInputStream(archivoEntrada);
@@ -72,9 +76,11 @@ public class Repositorio<T> implements Serializable{
             archivoEntrada.close();
             
             System.out.println("Archivo : " + nombreArchivo + " cargado.");
+            return true;
             
         }catch(IOException | ClassNotFoundException e){
             System.out.println(e.getMessage());
+            return false;
         }
     }
 }

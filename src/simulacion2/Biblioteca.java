@@ -17,16 +17,20 @@ public class Biblioteca {
     
     private Repositorio<Libro> libros;
     private Repositorio<Socio> socios;
+    private Repositorio<Prestamo> prestamos;
     
     HashMap<String, Libro> mapaLibros;
     HashMap<String, Socio> mapaSocios;
+    HashMap<Libro, Prestamo> mapaPrestamos;
     //private ArrayList<Prestamo> prestamos;
 
     public Biblioteca() {
         libros = new Repositorio<>();
         socios = new Repositorio<>();
+        prestamos = new Repositorio<>();
         mapaLibros = new HashMap<>();
         mapaSocios = new HashMap<>();
+        mapaPrestamos = new HashMap<>();
     }
     
     private Libro crearLibro(){
@@ -106,6 +110,7 @@ public class Biblioteca {
         Socio socio = crearSocio();
         if(socios.agregar(socio)){
             mapaSocios.put(socio.getDni(), socio);
+            System.out.println(mapaSocios);
             return true;
         }
         
@@ -132,7 +137,7 @@ public class Biblioteca {
         
         do{
             System.out.println("INGRESE EL DNI: ");
-            dni = entrada.nextLine();
+            dni = entrada.nextLine().trim();
             
         }while(dni.isBlank() || dni.isEmpty());
         
@@ -156,11 +161,107 @@ public class Biblioteca {
     public void guardarDatos(){
         libros.guardarDatos("libros.dat");
         socios.guardarDatos("socios.dat");
+        prestamos.guardarDatos("prestamos.dat");
     }
     
-    public void cargarDatos(){
-        libros.cargarDatos("libros.dat");
-        socios.cargarDatos("socios.dat");
+    public boolean cargarDatos(){
+        boolean existeLibros = libros.cargarDatos("libros.dat");
+        boolean existeSocios = socios.cargarDatos("socios.dat");
+        boolean existePrestamos = prestamos.cargarDatos("prestamos.dat");
+        
+        //reconstruyo los indices
+        mapaLibros = new HashMap<>();
+        for(Libro libro : libros.getLista()){
+            mapaLibros.put(libro.getCodigo(), libro);
+        }
+        
+        mapaSocios = new HashMap<>();
+        for(Socio socio : socios.getLista()){
+            mapaSocios.put(socio.getDni(), socio);
+        }
+        
+        mapaPrestamos = new HashMap<>();
+        for(Prestamo prestamo : prestamos.getLista()){
+            mapaPrestamos.put(prestamo.getLibro(), prestamo);
+        }
+        
+        if(existeLibros && existePrestamos && existeSocios){
+            System.out.println("SE CARGARON LISTAS E INDICES.");
+            return true;
+        }
+        System.out.println("HUBO UN ERROR EN LA CARGA");
+        return false;
+        
+        
+    }
+    
+    
+    
+    private Prestamo crearPrestamo(Libro libro, Socio socio){
+        
+        Prestamo prestamo = new Prestamo(libro, socio);
+        
+        return prestamo;
+    }
+    
+    public boolean registrarPrestamo(){
+        String dni;
+        String isbn;
+        do{
+            System.out.println("Ingrese el DNI del socio: ");
+            dni = entrada.nextLine().trim();
+        }while(dni.isBlank());
+        
+        Socio socio = buscarPorDNI(dni);
+        if(socio != null){
+            do{
+                System.out.println("Ingrese el codigo del libro: ");
+                isbn = entrada.nextLine().trim();
+            }
+            while(isbn.isBlank());
+            
+            Libro libro = buscarPorCodigo(isbn);
+            if(libro != null){
+                
+                
+                if(libro.isDisponible()){
+                    Prestamo prestamo = new Prestamo(libro,socio);
+                    if(prestamos.agregar(prestamo)){
+                        libro.setDisponible(false);
+                        mapaPrestamos.put(libro, prestamo);
+                        return true;
+                    }
+                }
+                else{
+                    System.out.println("\nEl libro no esta disponible\n");
+                    return false;
+                }
+            }
+            else{
+                System.out.println("CODIGO INEXISTENTE");
+            }
+        }
+        else{
+            System.out.println("NO SE ENCONTRO EL DNI");
+        }
+        return false;
+    }
+    
+    public void listarPrestamos(){
+        System.out.println("\n======= PRESTAMOS =======");
+        for(Prestamo p : prestamos.getLista()){
+            if(p.isActivo()){
+                System.out.println(p);
+            }
+        }
+        System.out.println("======================\n");
+    }
+    
+    private Socio buscarPorDNI(String dni){
+        Socio socioEncontrado = mapaSocios.get(dni);
+        
+        return socioEncontrado;
     }
     
 }
+//org.eclipse.jgit.api.errors.JGitInternalException: Exception caught during execution of commit command

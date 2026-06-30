@@ -10,6 +10,10 @@ public class Socio extends Persona implements Serializable{
         super(nombre, apellido, dni);
         this.email = email;
     }
+
+    public String getDni() {
+        return dni;
+    }
     
     
 }
